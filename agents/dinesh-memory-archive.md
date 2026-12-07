@@ -29,3 +29,8 @@ Older entries moved out of `dinesh-memory.md` to keep it under the 40-line cap (
 
 - [2026-04-19] [brain] **Apple chat.db `chat.style` does NOT distinguish 1:1 vs group — it's SMS-flow (43) vs iMessage-flow (45).** Use `chat_handle_join` participant count = 1 as the real 1:1 filter (CTE is cleanest). In Brandon's real chat.db, style=43 missed 92% of 1:1 iMessages AND captured some group chats.
 - [2026-04-08] [kinetic] **`pydantic-settings` 2.12+ breaks on Python 3.13 — pin to 2.8.1.** Versions 2.12–2.13 restructured `sources/providers/secrets.py` which clashes with Python 3.13's stdlib `secrets` module during relative import. Symptoms: `ModuleNotFoundError: No module named 'pydantic_settings.sources.providers.secrets'`. Downgrade to 2.8.1 resolves it.
+
+<!-- Archived 2026-12-06: two 2026-04-19 entries, to make room for the BRA-83 and BRA-85 lessons -->
+
+- [2026-04-19] [brain] **Supabase response header `sb-project-ref` reveals the project actually being hit.** Check this FIRST before any PostgREST schema-cache theory when you see PGRST202 "function not found" — if the ref doesn't match your expected project, env is wrong and no amount of `NOTIFY pgrst, 'reload schema'` will help. Saved me from continuing a 1-hour cache-debug rabbit hole.
+- [2026-04-19] [brain] **Supabase Cloud blocks `ALTER DATABASE … SET` for the public `postgres` role.** Can't use `current_setting('app.*')` defaults backed by per-database GUCs. Hardcode UUIDs / constants in migration DEFAULT clauses instead. (GUC path only works on self-hosted Postgres.)
